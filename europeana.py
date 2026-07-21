@@ -1,6 +1,6 @@
 import requests
-
-API_KEY = "hebousairof"
+import os
+API_KEY = os.getenv("EUROPEANA_API_KEY")
 
 def search_artwork(query):
     url = "https://api.europeana.eu/record/v2/search.json"
