@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск — Art Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background-color: #0d1f1a;
+            position: relative;
+            overflow: hidden;
+        }
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg');
+            background-size: cover;
+            background-position: center top;
+            opacity: 0.4;
+            filter: saturate(0.5);
+        }
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0d1f1a 0%, #0d2030 100%);
+            opacity: 0.5;
+        }
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+        }
+        .tag {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #6db89a;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            color: #e8e0d0;
+            margin-bottom: 0.75rem;
+        }
+        .subtitle {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #8a9e95;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+        .search-wrap {
+            display: flex;
+            gap: 0;
+            max-width: 560px;
+            width: 100%;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(109,184,154,0.3);
+            border-right: none;
+            border-radius: 2px 0 0 2px;
+            color: #e8e0d0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]::placeholder { color: #4a6860; }
+        input[type="text"]:focus { border-color: rgba(109,184,154,0.7); }
+        button {
+            padding: 15px 30px;
+            background: #6db89a;
+            border: none;
+            border-radius: 0 2px 2px 0;
+            color: #0d1f1a;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #5aa884; }
+        .hints {
+            margin-top: 2rem;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hint {
+            padding: 6px 14px;
+            border: 1px solid rgba(109,184,154,0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #6db89a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hint:hover {
+            background: rgba(109,184,154,0.1);
+            border-color: rgba(109,184,154,0.5);
+        }
+        .back {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            z-index: 10;
+            font-size: 12px;
+            color: #4a6860;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+        .back:hover { color: #6db89a; }
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+    <a href="/" class="back">← Главная</a>
+    <div class="content">
+        <p class="tag">Поиск по коллекции</p>
+        <h1>Что вас интересует?</h1>
+        <p class="subtitle">Введите художника, эпоху, стиль или тему</p>
+        <form method="POST" action="/result" style="width:100%; max-width:560px;">
+            <div class="search-wrap">
+                <input type="text" name="query" id="queryInput" placeholder="Например: Monet, Renaissance, Baroque...">
+                <button type="submit">Найти</button>
+            </div>
+        </form>
+        <div class="hints">
+            <span class="hint" onclick="setQuery('Van Gogh')">Van Gogh</span>
+            <span class="hint" onclick="setQuery('Renaissance')">Renaissance</span>
+            <span class="hint" onclick="setQuery('Rembrandt')">Rembrandt</span>
+            <span class="hint" onclick="setQuery('Impressionism')">Impressionism</span>
+            <span class="hint" onclick="setQuery('Baroque')">Baroque</span>
+        </div>
+    </div>
+    <script>
+        function setQuery(val) {
+            document.getElementById('queryInput').value = val;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} — Art Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background-color: #0d1f1a;
+            color: #e8e0d0;
+        }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 3rem;
+            border-bottom: 1px solid rgba(109,184,154,0.1);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #6db89a;
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #4a6860;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #6db89a; }
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .tag {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #6db89a;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            font-style: italic;
+            color: #e8e0d0;
+            margin-bottom: 3rem;
+            line-height: 1.2;
+        }
+        .divider {
+            width: 40px;
+            height: 1px;
+            background: #6db89a;
+            margin-bottom: 2.5rem;
+            opacity: 0.4;
+        }
+        .analysis {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: #b8c9c0;
+            font-weight: 300;
+        }
+        .analysis p { margin-bottom: 1.5rem; }
+        .analysis strong {
+            color: #e8e0d0;
+            font-weight: 500;
+        }
+        .analysis em {
+            font-style: italic;
+            color: #9dbfb2;
+        }
+        .analysis h2, .analysis h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            color: #e8e0d0;
+            margin: 2rem 0 1rem;
+        }
+        .bottom-actions {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(109,184,154,0.1);
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-primary {
+            padding: 12px 28px;
+            background: #6db89a;
+            color: #0d1f1a;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background: #5aa884; }
+        .btn-ghost {
+            padding: 12px 28px;
+            border: 1px solid rgba(109,184,154,0.3);
+            color: #6db89a;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+        .btn-ghost:hover { border-color: #6db89a; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="/" class="logo">Art Explorer</a>
+        <div class="nav-links">
+            <a href="/search">Новый поиск</a>
+            <a href="/logout">Выйти</a>
+        </div>
+    </div>
+    <div class="main">
+        <p class="tag">Анализ коллекции</p>
+        <h1>{{ query }}</h1>
+        <div class="divider"></div>
+        <div class="analysis">
+            {{ analysis|safe }}
+        </div>
+       <div class="bottom-actions">
+            <a href="/search" class="btn-primary">Новый поиск</a>
+            <form method="POST" action="/save" style="display:inline;">
+                <input type="hidden" name="query" value="{{ query }}">
+                <input type="hidden" name="preview" value="{{ preview }}">
+                <button type="submit" class="btn-ghost">Сохранить в избранное</button>
+            </form>
+           <a href="/" class="btn-ghost">На главную</a>
+       </div>
+    </div>
+</body>
+</html>
